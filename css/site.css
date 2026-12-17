@@ -266,3 +266,11 @@ footer .base{border-top:1px solid #5a3a94;padding-top:24px;display:flex;flex-wra
 .faves b{font:700 18px/1 var(--body);color:var(--deep)}
 @media(max-width:900px){.faves{grid-template-columns:1fr}.faves ul{flex-wrap:wrap}}
 @media(max-width:480px){.faves ul{display:grid;grid-template-columns:repeat(2,1fr)}.faves li{width:auto}}
+
+.sqft{margin-top:22px;grid-template-columns:minmax(0,260px)}
+.sqft .hint{display:block;margin-top:6px;font-size:15px;color:var(--soft)}
+.more-svc{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.more-svc h3{margin-bottom:12px}
+.more-svc ul{display:flex;flex-wrap:wrap;gap:10px}
+.more-svc a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;color:var(--violet)}
+.more-svc a:hover{border-color:var(--violet)}

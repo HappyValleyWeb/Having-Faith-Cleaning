@@ -1,3 +1,6 @@
+---
+---
+{%- assign tel = site.data.business.phone | replace: '(', '' | replace: ')', '' | replace: ' ', '' | replace: '-', '' | replace: '.', '' | prepend: '+1' -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +28,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class='brand' href='/'><img src="img/mark.webp" alt="" width="44" height="44"><span>Having Faith Cleaning<small>by Stephanie, LLC</small></span></a>
-  <nav id="nav" aria-label="Main"><ul><li><a href='/services'>Services</a></li><li><a href='/about'>About</a></li><li><a href='/#questions'>Questions</a></li><li><a href="tel:+18142802412">(814) 280-2412</a></li></ul></nav>
+  <nav id="nav" aria-label="Main"><ul><li><a href='/services'>Services</a></li><li><a href='/about'>About</a></li><li><a href='/#questions'>Questions</a></li><li><a href="tel:{{ tel }}">{{ site.data.business.phone }}</a></li></ul></nav>
   <a class='btn' href='/#book'>Request a cleaning</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
@@ -36,19 +39,19 @@
 <h2>How we use it</h2><p>We use it to reply to you, give you a price, schedule your cleaning and do the work. We don’t sell it or share it for advertising.</p>
 <h2>Who handles it for us</h2><p>Our website host delivers these pages and may keep basic technical logs. If you call, text, or pay us, your phone company or payment provider handles that under its own policy.</p>
 <h2>Cookies</h2><p>Your cookie choice is saved in your browser. If you say yes, we may use Google Analytics to count visits and see which pages are used. If you say no, it doesn’t load. You can change your mind with “Cookie choices” at the bottom of any page.</p>
-<h2>Keeping and removing it</h2><p>We keep requests for as long as we need them to serve you and keep business records. To see, correct or delete your information, call or text <a href="tel:+18142802412">(814) 280-2412</a>.</p>
+<h2>Keeping and removing it</h2><p>We keep requests for as long as we need them to serve you and keep business records. To see, correct or delete your information, call or text <a href="tel:{{ tel }}">{{ site.data.business.phone }}</a>.</p>
 <h2>Children</h2><p>This website is for adults arranging a cleaning. We don’t knowingly collect information from children under 13.</p>
 <h2>Changes</h2><p>If this policy changes, we’ll update this page and the date at the top.</p></div></section>
 </main>
 <footer><div class="wrap">
   <div class="cols4">
-    <div><p class="big">Having Faith Cleaning<br>by Stephanie, LLC</p><p>House cleaning in State College, PA.<br>Ghaner Drive, State College.<br>Family-owned, licensed and insured.</p></div>
-    <div><ul><li><a href="tel:+18142802412">Call (814) 280-2412</a></li><li><a href="sms:+18142802412">Send a text</a></li><li><a href='/#book'>Request a cleaning</a></li><li><a href="https://www.thumbtack.com/pa/state-college/house-cleaning/having-faith-cleaning-by-stephanie-llc/service/441087625009946626" rel="noopener">Reviews on Thumbtack</a></li></ul></div>
+    <div><p class="big">Having Faith Cleaning<br>by Stephanie, LLC</p><p>House cleaning in State College, PA.<br>{{ site.data.business.street }}, State College.<br>{% if site.data.business.hours and site.data.business.hours != "" %}{{ site.data.business.hours | escape }}<br>{% endif %}Family-owned, licensed and insured.</p></div>
+    <div><ul><li><a href="tel:{{ tel }}">Call {{ site.data.business.phone }}</a></li><li><a href="sms:{{ tel }}">Send a text</a></li><li><a href='/#book'>Request a cleaning</a></li><li><a href="https://www.thumbtack.com/pa/state-college/house-cleaning/having-faith-cleaning-by-stephanie-llc/service/441087625009946626" rel="noopener">Reviews on Thumbtack</a></li></ul></div>
     <div><ul><li><a href='/services'>Services</a></li><li><a href='/about'>About Stephanie</a></li><li><a href='/privacy'>Privacy policy</a></li><li><a href='/terms'>Terms and conditions</a></li><li><a href="#" data-cookie-open>Cookie choices</a></li></ul></div>
   </div>
   <div class="base"><span>© 2026 Having Faith Cleaning by Stephanie, LLC. Room photos are stock images.</span><a href="https://happyvalleyweb.net" rel="noopener">Website by Happy Valley Web</a></div>
 </div></footer>
-<div class="mbar"><a class="btn line" href="tel:+18142802412">Call</a><a class="btn line" href="sms:+18142802412">Text</a><a class='btn' href='/#book'>Request</a></div>
+<div class="mbar"><a class="btn line" href="tel:{{ tel }}">Call</a><a class="btn line" href="sms:{{ tel }}">Text</a><a class='btn' href='/#book'>Request</a></div>
 <div class="cookie" role="region" aria-label="Cookie choices" hidden><p>Can we use cookies to count visits? It helps us see what’s useful. <a href='/privacy'>Privacy policy</a></p><div><button type="button" data-cookie="yes">That’s fine</button><button type="button" data-cookie="no">No thanks</button></div></div>
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>

@@ -1,0 +1,6 @@
+# Having Faith Cleaning. GitHub Pages builds this site with Jekyll.
+# Day-to-day content lives in _data/ and is edited at /admin.
+include:
+  - CNAME
+exclude:
+  - README.md

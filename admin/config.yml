@@ -1,0 +1,510 @@
+# Website editor for Having Faith Cleaning (Sveltia CMS).
+# Each save is a commit to the GitHub repo; GitHub Pages rebuilds the site in about a minute.
+
+backend:
+  name: github
+  repo: HappyValleyWeb/Having-Faith-Cleaning
+  branch: main
+
+site_url: https://havingfaithcleaning.com
+display_url: https://havingfaithcleaning.com
+logo:
+  src: /img/mark.webp
+publish_mode: simple
+
+media_folder: img/work
+public_folder: /img/work
+media_libraries:
+  default:
+    config:
+      max_file_size: 25000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 960
+          height: 1200
+
+collections:
+  - name: website
+    label: Website
+    description: Changes go live about a minute after you save.
+    editor:
+      preview: false
+    files:
+      - name: calendar
+        label: Booked days
+        file: _data/calendar.yml
+        fields:
+          - name: booked_days
+            label: Booked days
+            label_singular: day
+            widget: list
+            required: false
+            hint: Days you're full show crossed out on the request calendar. Past dates can be removed anytime.
+            field:
+              name: day
+              label: Day
+              widget: datetime
+              time_format: false
+              format: YYYY-MM-DD
+          - name: closed_weekdays
+            label: Days of the week you never work
+            widget: select
+            multiple: true
+            required: false
+            options: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+          - name: months_ahead
+            label: How many months ahead people can pick
+            widget: number
+            value_type: int
+            min: 1
+            max: 12
+            default: 3
+
+      - name: services
+        label: Services
+        file: _data/services.yml
+        fields:
+          - name: services
+            label: Services
+            label_singular: service
+            widget: list
+            summary: "{{name}}"
+            hint: Your main cleans. Each gets its own section on the Services page, and the first four also show as cards on the home page.
+            fields:
+              - { name: key, widget: hidden, required: false }
+              - { name: name, label: Name, widget: string, hint: "For example: Deep cleaning" }
+              - { name: intro, label: Description, widget: text }
+              - name: includes
+                label: What's included
+                widget: list
+                required: false
+                hint: Shown as a checklist. Leave empty if the description covers it.
+              - { name: short_name, label: Short name for the home page card, widget: string, hint: "For example: Deep" }
+              - { name: home_blurb, label: One line for the home page card, widget: text }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: "What's in the photo?", widget: string }
+              - { name: button, label: Button text, widget: string, hint: "For example: Request a deep clean" }
+          - { name: specialty_heading, label: Heading for the second group, widget: string }
+          - { name: specialty_intro, label: Intro for the second group, widget: text }
+          - name: specialty
+            label: Commercial and specialty services
+            label_singular: service
+            widget: list
+            required: false
+            summary: "{{name}}"
+            hint: A second group on the Services page, with links to each one on the home page.
+            fields:
+              - { name: key, widget: hidden, required: false }
+              - { name: name, label: Name, widget: string, hint: "For example: Deep cleaning" }
+              - { name: intro, label: Description, widget: text }
+              - name: includes
+                label: What's included
+                widget: list
+                required: false
+                hint: Shown as a checklist. Leave empty if the description covers it.
+              - { name: short_name, label: Name on the home page link, widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: "What's in the photo?", widget: string }
+              - { name: button, label: Button text, widget: string, hint: "For example: Request a deep clean" }
+
+      - name: text_index
+        label: Home page text
+        file: _data/text/index.yml
+        fields:
+        - name: come_home_to_a_clean_house
+          label: Come home to a clean house
+          widget: object
+          collapsed: true
+          fields:
+          - name: h1_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+        - name: nextdoor_neighborhood_fave_four_years_ru
+          label: Nextdoor Neighborhood Fave, four years running
+          widget: object
+          collapsed: true
+          fields:
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+        - name: pick_the_clean_you_need
+          label: Pick the clean you need
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+        - name: before_and_after
+          label: Before and after
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+          - name: h3_1
+            label: Subheading 1
+            widget: string
+          - name: p_2
+            label: Photo caption 1
+            widget: string
+          - name: p_3
+            label: Photo caption 2
+            widget: string
+          - name: p_4
+            label: Photo caption 3
+            widget: string
+          - name: p_5
+            label: Photo caption 4
+            widget: string
+          - name: h3_2
+            label: Subheading 2
+            widget: string
+          - name: p_6
+            label: Photo caption 5
+            widget: string
+          - name: p_7
+            label: Photo caption 6
+            widget: string
+          - name: p_8
+            label: Photo caption 7
+            widget: string
+          - name: h3_3
+            label: Subheading 3
+            widget: string
+          - name: p_9
+            label: Photo caption 8
+            widget: string
+          - name: p_10
+            label: Photo caption 9
+            widget: string
+          - name: p_11
+            label: Photo caption 10
+            widget: string
+          - name: h3_4
+            label: Subheading 4
+            widget: string
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+        - name: what_gets_cleaned
+          label: What gets cleaned
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+          - name: h3_1
+            label: Subheading 1
+            widget: string
+          - name: li_1
+            label: List item 1
+            widget: string
+          - name: li_2
+            label: List item 2
+            widget: string
+          - name: li_3
+            label: List item 3
+            widget: string
+          - name: li_4
+            label: List item 4
+            widget: string
+          - name: li_5
+            label: List item 5
+            widget: string
+          - name: li_6
+            label: List item 6
+            widget: string
+          - name: li_7
+            label: List item 7
+            widget: string
+          - name: h3_2
+            label: Subheading 2
+            widget: string
+          - name: li_8
+            label: List item 8
+            widget: string
+          - name: li_9
+            label: List item 9
+            widget: string
+          - name: li_10
+            label: List item 10
+            widget: string
+          - name: li_11
+            label: List item 11
+            widget: string
+          - name: li_12
+            label: List item 12
+            widget: string
+          - name: h3_3
+            label: Subheading 3
+            widget: string
+          - name: li_13
+            label: List item 13
+            widget: string
+          - name: li_14
+            label: List item 14
+            widget: string
+          - name: li_15
+            label: List item 15
+            widget: string
+          - name: li_16
+            label: List item 16
+            widget: string
+          - name: p_2
+            label: Text 2
+            widget: text
+        - name: you_ll_be_working_with_stephanie
+          label: You’ll be working with Stephanie
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+          - name: p_2
+            label: Text 2
+            widget: text
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+        - name: request_a_cleaning
+          label: Request a cleaning
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+      - name: text_services
+        label: Services page text
+        file: _data/text/services.yml
+        fields:
+        - name: four_kinds_of_clean_one_person_to_call
+          label: Four kinds of clean, one person to call
+          widget: object
+          collapsed: true
+          fields:
+          - name: h1_1
+            label: Heading
+            widget: string
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+        - name: rough_prices
+          label: Rough prices
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+        - name: extras
+          label: Extras
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: b_1
+            label: Bold title 1
+            widget: string
+          - name: b_2
+            label: Bold title 2
+            widget: string
+          - name: b_3
+            label: Bold title 3
+            widget: string
+          - name: b_4
+            label: Bold title 4
+            widget: string
+          - name: b_5
+            label: Bold title 5
+            widget: string
+          - name: b_6
+            label: Bold title 6
+            widget: string
+          - name: b_7
+            label: Bold title 7
+            widget: string
+      - name: text_about
+        label: About page text
+        file: _data/text/about.yml
+        fields:
+        - name: meet_stephanie
+          label: Meet Stephanie
+          widget: object
+          collapsed: true
+          fields:
+          - name: h1_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+        - name: a_mom_with_a_head_start_on_the_job
+          label: A mom with a head start on the job
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: p_1
+            label: Text 1
+            widget: text
+          - name: p_2
+            label: Text 2
+            widget: text
+        - name: who_you_re_letting_in
+          label: Who you’re letting in
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: b_1
+            label: Bold title 1
+            widget: string
+          - name: b_2
+            label: Bold title 2
+            widget: string
+          - name: b_3
+            label: Bold title 3
+            widget: string
+          - name: b_4
+            label: Bold title 4
+            widget: string
+          - name: b_5
+            label: Bold title 5
+            widget: string
+          - name: b_6
+            label: Bold title 6
+            widget: string
+          - name: b_7
+            label: Bold title 7
+            widget: string
+          - name: b_8
+            label: Bold title 8
+            widget: string
+        - name: tell_her_about_your_place
+          label: Tell her about your place
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2_1
+            label: Heading
+            widget: string
+          - name: a_1
+            label: Button or link text 1
+            widget: string
+          - name: a_2
+            label: Button or link text 2
+            widget: string
+
+      - name: prices
+        label: Prices
+        file: _data/prices.yml
+        fields:
+          - name: items
+            label: Prices
+            label_singular: price
+            widget: list
+            summary: "{{name}}: {{price}}"
+            hint: The "Rough prices" list on the Services page. If you change a price, check the first question under Questions too.
+            fields:
+              - { name: name, label: Service, widget: string }
+              - { name: price, label: Price, widget: string, hint: "For example: $125 for 2 hours" }
+          - name: note
+            label: Note under the prices
+            widget: text
+
+      - name: faq
+        label: Questions
+        file: _data/faq.yml
+        fields:
+          - name: questions
+            label: Questions
+            label_singular: question
+            widget: list
+            summary: "{{question}}"
+            hint: The "Questions people ask" section on the home page.
+            fields:
+              - { name: question, label: Question, widget: string }
+              - name: answer
+                label: Answer
+                widget: markdown
+                minimal: true
+                buttons: [bold, italic, link]
+                editor_components: []
+                modes: [rich_text]
+
+      - name: gallery
+        label: Job photos
+        file: _data/gallery.yml
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: photo
+            widget: list
+            add_to_top: true
+            summary: "{{alt}}"
+            hint: The "More finished jobs" photos on the home page. They're cropped to a tall rectangle, so keep the main thing in the middle. Rows of 6 look best, so aim for 6, 12 or 18 photos. New photos go at the top.
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - name: alt
+                label: What's in the photo?
+                widget: string
+                hint: One short sentence, like "A clean kitchen counter". It's read aloud for people who can't see the photo and helps Google.
+
+      - name: business
+        label: Contact info
+        file: _data/business.yml
+        fields:
+          - name: phone
+            label: Phone number
+            widget: string
+            pattern: ['^\(\d{3}\) \d{3}-\d{4}$', 'Write it like (814) 280-2412']
+            hint: Used in the menu, footer, call and text buttons, and the request form on every page.
+          - name: street
+            label: Street (shown in the footer)
+            widget: string
+            hint: Just the street name, no house number.
+          - name: hours
+            label: Hours (shown in the footer)
+            widget: string
+            required: false
+            hint: "For example: Mon–Sat, 8 AM–5 PM. Leave empty to hide it."

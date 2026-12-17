@@ -1,3 +1,6 @@
+---
+---
+{%- assign tel = site.data.business.phone | replace: '(', '' | replace: ')', '' | replace: ' ', '' | replace: '-', '' | replace: '.', '' | prepend: '+1' -%}
 (function () {
   'use strict';
   var C = window.HFC || {}, $ = function (s, r) { return (r || document).querySelector(s); },
@@ -77,7 +80,7 @@
 
   /* request form */
   var form = $('form.req'); if (!form) return;
-  var PHONE = '+18142802412', days = [], f = form.elements;
+  var PHONE = '{{ tel }}', days = [], f = form.elements;
   var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var nice = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
   var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -105,11 +108,12 @@
     b.addEventListener('click', function () { var i = f[b.dataset.for], v = Math.max(+b.dataset.min, Math.min(9, +i.value + +b.dataset.by)); i.value = v; $('output', b.parentNode).textContent = v; update(); });
   });
   var checked = function (n) { return $$('[name="' + n + '"]:checked', form).map(function (x) { return x.value; }); };
+  var sqft = function () { var v = f.sqft.value.replace(/[^0-9]/g, ''); return v && +v > 0 ? (+v).toLocaleString('en-US') : ''; };
   function data() {
-    return { clean: checked('clean')[0], home: (f.bedrooms.value === '0' ? 'Studio' : f.bedrooms.value + ' bed') + ', ' + f.bathrooms.value + ' bath', extras: checked('extras').join(', ') || 'None', pets: checked('pets')[0], days: days.map(nice).join(', ') || 'Any day', time: checked('time')[0] };
+    return { clean: checked('clean')[0], home: (f.bedrooms.value === '0' ? 'Studio' : f.bedrooms.value + ' bed') + ', ' + f.bathrooms.value + ' bath' + (sqft() ? ', ' + sqft() + ' sq ft' : ''), extras: checked('extras').join(', ') || 'None', pets: checked('pets')[0], days: days.map(nice).join(', ') || 'Any day', time: checked('time')[0] };
   }
   function message() {
-    var d = data(); return 'Hi Stephanie, I’d like a ' + d.clean.toLowerCase() + '.\nHome: ' + d.home + '\nExtras: ' + d.extras + '\nPets: ' + d.pets + '\nDays: ' + d.days + ' (' + d.time.toLowerCase() + ')' +
+    var d = data(); return 'Hi Stephanie, I’m asking about: ' + d.clean + '\nSpace: ' + d.home + '\nExtras: ' + d.extras + '\nPets: ' + d.pets + '\nDays: ' + d.days + ' (' + d.time.toLowerCase() + ')' +
       (f.address.value.trim() ? '\nWhere: ' + f.address.value.trim() : '') + (f.notes.value.trim() ? '\nNotes: ' + f.notes.value.trim() : '') + (f.name.value.trim() ? '\n' + f.name.value.trim() : '');
   }
   function update() {
@@ -118,16 +122,20 @@
   }
   form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) bad(e.target, ''); update(); });
   function bad(el, msg) { el.setAttribute('aria-invalid', !!msg); if (!msg) el.removeAttribute('aria-invalid'); $('#' + el.id + '-e').textContent = msg; return msg ? el : null; }
-  function ready() { update(); var e = bad(f.name, f.name.value.trim() ? '' : 'Add your name so Stephanie knows who’s asking.'); if (e) e.focus(); return !e; }
+  function ready() {
+    update(); var raw = f.sqft.value.trim();
+    var s = bad(f.sqft, raw && !/^[0-9][0-9,\s]*$/.test(raw) ? 'Use numbers only, like 1800.' : raw && +raw.replace(/[^0-9]/g, '') > 500000 ? 'That looks too big. Check the number.' : '');
+    var e = bad(f.name, f.name.value.trim() ? '' : 'Add your name so Stephanie knows who’s asking.') || s; if (e) e.focus(); return !e;
+  }
   function say(t) { $('.status').textContent = t; }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (!ready()) return;
     var a = document.createElement('a'); a.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(message()); document.body.appendChild(a); a.click(); a.remove();
-    say('Your messages should be open now. Hit send there to reach Stephanie. If nothing opened, copy the message and text it to (814) 280-2412.');
+    say('Your messages should be open now. Hit send there to reach Stephanie. If nothing opened, copy the message and text it to {{ site.data.business.phone }}.');
   });
   $('[data-copy]').addEventListener('click', function () {
-    if (!ready()) return; var t = message(), ok = function () { say('Copied. Paste it into a text to (814) 280-2412.'); };
-    var old = function () { var x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) {} x.remove(); if (k) ok(); else say('Copying was blocked. Call or text Stephanie at (814) 280-2412.'); };
+    if (!ready()) return; var t = message(), ok = function () { say('Copied. Paste it into a text to {{ site.data.business.phone }}.'); };
+    var old = function () { var x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) {} x.remove(); if (k) ok(); else say('Copying was blocked. Call or text Stephanie at {{ site.data.business.phone }}.'); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
   });
   function route() { // links like index.html#book-deep choose that clean

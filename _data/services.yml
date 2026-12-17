@@ -1,0 +1,94 @@
+services:
+- key: standard
+  name: Standard cleaning
+  short_name: Standard
+  home_blurb: Weekly or every two weeks, so the house never gets away from you.
+  intro: Regular upkeep, weekly or every two weeks.
+  includes:
+  - Dusting
+  - Carpets vacuumed
+  - Floors mopped
+  - Trash emptied
+  - Countertops wiped down
+  - Stovetop and sink
+  - Outside of appliances
+  - Toilet, shower, tub and sink sanitized
+  - Mirrors polished
+  photo: /img/family.webp
+  photo_alt: A tidy living room with a sofa and clean carpet
+  button: Request a standard clean
+- key: deep
+  name: Deep cleaning
+  short_name: Deep
+  home_blurb: A first visit or a seasonal reset, down to the baseboards and grout.
+  intro: The standard clean plus the detail work. It’s the right place to start if it’s your first visit or it’s been a while.
+  includes:
+  - Baseboards, doors and frames wiped by hand
+  - Window sills and light switches
+  - Ceiling fans and light fixtures
+  - Range hood degreased
+  - Backsplash scrubbed
+  - Grout scrubbed
+  - Heavy soap scum removed
+  photo: /img/bath.webp
+  photo_alt: A spotless white bathroom with plants and a checkered floor
+  button: Request a deep clean
+- key: moveout
+  name: Move-out cleaning
+  short_name: Move-out
+  home_blurb: The empty place, cleaned and ready to hand back the keys.
+  intro: Your place, emptied out and cleaned to the deep clean list, so it’s ready for the walkthrough or the next person. Tell Stephanie your move-out date early, especially around lease turnover in August.
+  includes: []
+  photo: /img/empty.webp
+  photo_alt: An empty apartment with clean floors and bare walls
+  button: Request a move-out clean
+- key: rental
+  name: Vacation rental cleaning
+  short_name: Vacation rental
+  home_blurb: Turnovers between guests, ready for the next check-in.
+  intro: Turnovers between guests. Send your check-out and check-in times and Stephanie will tell you what she can fit in. If it’s for a football weekend or graduation, ask early.
+  includes: []
+  photo: /img/bedroom.webp
+  photo_alt: A freshly made bed in a bright white bedroom
+  button: Request a rental clean
+specialty_heading: Commercial and specialty work
+specialty_intro: For offices, storefronts and other businesses, plus the bigger jobs at home. Tell Stephanie the size of the space and she’ll get back to you with a price.
+specialty:
+- key: commercial
+  name: Commercial and janitorial cleaning
+  intro: Regular cleaning for offices, storefronts and other commercial spaces, on a schedule that works for your business.
+  includes:
+  - Restrooms cleaned and sanitized
+  - Trash emptied
+  - Floors vacuumed and mopped
+  - Break rooms and sinks
+  - Dusting and surfaces wiped
+  - After-construction cleanup
+  short_name: Commercial and janitorial cleaning
+  photo: /img/work/changing-station-after.webp
+  photo_alt: A restaurant restroom cleaned and ready for opening day
+  button: Ask about commercial cleaning
+- key: carpet
+  name: Carpet cleaning
+  intro: Deep cleaning for carpets in homes and businesses, to lift the dirt and stains that vacuuming leaves behind.
+  includes: []
+  short_name: Carpet cleaning
+  photo: /img/work/stairs.webp
+  photo_alt: Carpeted stairs, freshly vacuumed with even lines
+  button: Ask about carpet cleaning
+- key: windows
+  name: Exterior window cleaning
+  intro: The outside of the glass, for homes and storefronts, so the place looks good from the street.
+  includes: []
+  short_name: Exterior windows
+  photo: /img/work/windows.webp
+  photo_alt: Clean window panes and white window frames
+  button: Ask about exterior windows
+- key: floors
+  name: VCT and hard floor restoration
+  intro: Vinyl composition tile (VCT) and other hard floors stripped, scrubbed, waxed and buffed to bring the shine back.
+  includes: []
+  short_name: VCT and hard floor restoration
+  photo: /img/work/restroom-floor-after.webp
+  photo_alt: A restroom tile floor after cleaning
+  button: Ask about floor restoration
